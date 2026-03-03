@@ -1,0 +1,252 @@
+
+
+PS E:\自动化测试相关\LVGL-UI-Automation-Framework-windows\python-client> pip install -e .
+Obtaining file:///E:/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E7%9B%B8%E5%85%B3/LVGL-UI-Automation-Framework-windows/python-client
+  Installing build dependencies ... done
+  Checking if build backend supports build_editable ... done
+  Getting requirements to build editable ... done
+  Preparing editable metadata (pyproject.toml) ... done
+Requirement already satisfied: pytest>=7.0.0 in d:\soft\python\python310\lib\site-packages (from lvgl-test-client==1.0.0) (9.0.2)
+Requirement already satisfied: pillow>=9.0.0 in d:\soft\python\python310\lib\site-packages (from lvgl-test-client==1.0.0) (12.0.0)
+Requirement already satisfied: numpy>=1.20.0 in d:\soft\python\python310\lib\site-packages (from lvgl-test-client==1.0.0) (2.2.6)
+Collecting psutil>=5.8.0 (from lvgl-test-client==1.0.0)
+  Downloading psutil-7.2.0-cp37-abi3-win_amd64.whl.metadata (23 kB)
+Requirement already satisfied: colorama>=0.4 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (0.4.6)
+Requirement already satisfied: exceptiongroup>=1 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (1.3.1)
+Requirement already satisfied: iniconfig>=1.0.1 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (2.3.0)
+Requirement already satisfied: packaging>=22 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (25.0)
+Requirement already satisfied: pluggy<2,>=1.5 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (1.6.0)
+Requirement already satisfied: pygments>=2.7.2 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (2.19.2)
+Requirement already satisfied: tomli>=1 in d:\soft\python\python310\lib\site-packages (from pytest>=7.0.0->lvgl-test-client==1.0.0) (2.3.0)
+Requirement already satisfied: typing-extensions>=4.6.0 in d:\soft\python\python310\lib\site-packages (from exceptiongroup>=1->pytest>=7.0.0->lvgl-test-client==1.0.0) (4.15.0)
+Downloading psutil-7.2.0-cp37-abi3-win_amd64.whl (136 kB)
+Building wheels for collected packages: lvgl-test-client
+  Building editable for lvgl-test-client (pyproject.toml) ... done
+  Created wheel for lvgl-test-client: filename=lvgl_test_client-1.0.0-0.editable-py3-none-any.whl size=3740 sha256=071cc7f4ba626f27d18beda6706d88071b406b882d8a9146548f4bc9b4a283e5
+  Stored in directory: C:\Users\yuanwei\AppData\Local\Temp\pip-ephem-wheel-cache-kshrd9bp\wheels\3d\69\fa\6af2fc348956f4fea1311a6aeb3a2f889c20d971e37f64fd43
+Successfully built lvgl-test-client
+Installing collected packages: psutil, lvgl-test-client
+Successfully installed lvgl-test-client-1.0.0 psutil-7.2.0
+PS E:\自动化测试相关\LVGL-UI-Automation-Framework-windows\python-client> pytest -s -q tests/
+Testing connection to LVGL automation server...
+Connected to LVGL simulator at 127.0.0.1:12345
+[PASS] Connected successfully!
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+[TEST] Time display: 14:03
+[PASS] Server is responding correctly
+Disconnected from LVGL simulator
+.
+=== Starting LVGL UI Test Suite ===
+
+--- Starting test_01_main_watch_screen_validation ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing main watch screen...
+Resetting UI to main screen...
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Already on main screen - Time: 14:03
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 21575}
+Received PNG screenshot: 21575 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_01_main_watch.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Sent: {'cmd': 'get_state', 'id': 'lbl_bpm'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'HEART 72 BPM'}
+[PASS] Main screen validated - Time: 14:03, BPM: HEART 72 BPM
+.Disconnected from LVGL simulator
+--- Finished test_01_main_watch_screen_validation ---
+
+--- Starting test_02_heart_rate_navigation ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing heart rate screen navigation...
+Sent: {'cmd': 'click', 'id': 'btn_heart'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20920}
+Received PNG screenshot: 20920 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_02_heart_rate_screen.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_instruction'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'Long press to measure'}
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_value'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '72 BPM'}
+[PASS] Heart rate screen validated - Instruction: 'Long press to measure', Value: 72 BPM
+.Disconnected from LVGL simulator
+--- Finished test_02_heart_rate_navigation ---
+
+--- Starting test_03_heart_rate_measurement_cycle ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing heart rate measurement cycle...
+Sent: {'cmd': 'click', 'id': 'btn_heart'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'longpress', 'id': 'hr_measure_area', 'ms': 2000}
+Received: {'status': 'ok', 'cmd': 'longpress'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20929}
+Received PNG screenshot: 20929 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_03_measuring_state.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_instruction'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'Hold still... measuring'}
+[PASS] Measuring state validated: 'Hold still... measuring'
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20675}
+Received PNG screenshot: 20675 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_04_measurement_complete.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_instruction'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'Tap to go back'}
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_value'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '76 BPM'}
+[PASS] Measurement completed - Final: 76 BPM, Instructions: 'Tap to go back'
+.Disconnected from LVGL simulator
+--- Finished test_03_heart_rate_measurement_cycle ---
+
+--- Starting test_04_activity_screen_navigation ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing activity screen navigation...
+Resetting UI to main screen...
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Already on main screen - Time: 14:03
+Sent: {'cmd': 'click', 'id': 'btn_heart'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'click', 'id': 'hr_screen'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'click', 'id': 'btn_activity'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 16975}
+Received PNG screenshot: 16975 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_05_activity_screen.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_steps_count'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '2847'}
+Sent: {'cmd': 'get_state', 'id': 'lbl_calories'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '84 cal'}
+[PASS] Activity screen validated - Steps: 2847, Calories: 84 cal
+.Disconnected from LVGL simulator
+--- Finished test_04_activity_screen_navigation ---
+
+--- Starting test_05_swipe_functionality_validation ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing swipe functionality...
+Resetting UI to main screen...
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Already on main screen - Time: 14:03
+Sent: {'cmd': 'click', 'id': 'btn_heart'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'click', 'id': 'hr_screen'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'swipe', 'x1': 400, 'y1': 240, 'x2': 80, 'y2': 240}
+Received: {'status': 'ok', 'cmd': 'swipe'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 16975}
+Received PNG screenshot: 16975 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_06_swipe_to_activity.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_steps_count'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '2847'}
+[PASS] Swipe to activity successful - Steps: 2847
+Sent: {'cmd': 'swipe', 'x1': 80, 'y1': 240, 'x2': 400, 'y2': 240}
+Received: {'status': 'ok', 'cmd': 'swipe'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 21604}
+Received PNG screenshot: 21604 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_07_swipe_to_main.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+[PASS] Swipe back to main successful - Time: 14:03
+.Disconnected from LVGL simulator
+--- Finished test_05_swipe_functionality_validation ---
+
+--- Starting test_06_complete_workflow_integration ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing complete workflow integration...
+Resetting UI to main screen...
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Already on main screen - Time: 14:03
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 21604}
+Received PNG screenshot: 21604 bytes
+Screenshot saved to ..\..\screenshots\test_validation\workflow_01_main.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Sent: {'cmd': 'click', 'id': 'btn_heart'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20947}
+Received PNG screenshot: 20947 bytes
+Screenshot saved to ..\..\screenshots\test_validation\workflow_02_heart_rate.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_instruction'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'Long press to measure'}
+Sent: {'cmd': 'longpress', 'id': 'hr_measure_area', 'ms': 2000}
+Received: {'status': 'ok', 'cmd': 'longpress'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20929}
+Received PNG screenshot: 20929 bytes
+Screenshot saved to ..\..\screenshots\test_validation\workflow_03_measuring.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_instruction'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': 'Hold still... measuring'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 20712}
+Received PNG screenshot: 20712 bytes
+Screenshot saved to ..\..\screenshots\test_validation\workflow_04_measurement_done.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_hr_value'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '82 BPM'}
+Sent: {'cmd': 'click', 'id': 'hr_screen'}
+Received: {'status': 'ok', 'cmd': 'click'}
+Sent: {'cmd': 'swipe', 'x1': 400, 'y1': 240, 'x2': 80, 'y2': 240}
+Received: {'status': 'ok', 'cmd': 'swipe'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 16928}
+Received PNG screenshot: 16928 bytes
+Screenshot saved to ..\..\screenshots\test_validation\workflow_05_activity_via_swipe.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_steps_count'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '1694'}
+[PASS] Complete workflow validated:
+  1. Main screen - Time: 14:03
+  2. Heart rate screen - Instruction: Long press to measure
+  3. Measuring - State: Hold still... measuring
+  4. Measurement complete - Value: 82 BPM
+  5. Activity via swipe - Steps: 1694
+.Disconnected from LVGL simulator
+--- Finished test_06_complete_workflow_integration ---
+
+--- Starting test_07_error_conditions_and_recovery ---
+Connected to LVGL simulator at 127.0.0.1:12345
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Testing error conditions and recovery...
+Resetting UI to main screen...
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+Already on main screen - Time: 14:03
+Sent: {'cmd': 'click', 'id': 'non_existent_widget'}
+Received: {'status': 'error', 'cmd': 'click', 'error': 'widget_not_found'}
+Sent: {'cmd': 'screenshot'}
+Received: {'status': 'ok', 'type': 'screenshot', 'width': 480, 'height': 480, 'format': 'PNG', 'len': 16928}
+Received PNG screenshot: 16928 bytes
+Screenshot saved to ..\..\screenshots\test_validation\test_08_after_error.png
+Sent: {'cmd': 'get_state', 'id': 'lbl_time'}
+Received: {'status': 'ok', 'cmd': 'get_state', 'text': '14:03'}
+[PASS] Error handling validated - UI remains stable
+.Disconnected from LVGL simulator
+--- Finished test_07_error_conditions_and_recovery ---
+
+=== Finished LVGL UI Test Suite ===
+Note: If tests need to run again, the UI should be reset to main screen
+
+8 passed in 15.36s
+PS E:\自动化测试相关\LVGL-UI-Automation-Framework-windows\python-client>

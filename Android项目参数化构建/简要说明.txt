@@ -1,0 +1,6 @@
+
+Jenkins编译构建.docx   //Jenkins操作说明
+
+ftp_login.conf         //用于存放软件的包ftp配置
+build_sign-jenkins.sh  //封装后用于Jenkins构建的脚本
+jenkins_exec.sh        //模拟Jenkins shell构建

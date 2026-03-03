@@ -1,0 +1,138 @@
+/*
+ * The MIT License
+ * 
+ * Copyright (c) 2004-2009, Sun Microsystems, Inc., Kohsuke Kawaguchi, Seiji Sogabe
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+.global-matrix-authorization-strategy-table {
+  border-spacing: 2px
+}
+
+.global-matrix-authorization-strategy-table tbody>tr>td {
+  height: 30px;
+}
+
+.global-matrix-authorization-strategy-table th, .global-matrix-authorization-strategy-table td
+{
+  padding: 0 0.25rem!important;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.global-matrix-authorization-strategy-table .caption-row TH {
+  padding: 0.25rem!important;
+  width: 1rem;
+  text-align: center;
+}
+
+.global-matrix-authorization-strategy-table .caption-row TH span {
+  writing-mode: vertical-rl;
+  padding: 5px 0;
+  font-weight: lighter;
+}
+
+.global-matrix-authorization-strategy-table TD.left-most {
+  text-align: left;
+}
+
+.global-matrix-authorization-strategy-table TD.stop {
+  white-space: nowrap;
+}
+
+.matrix-auth-add-user-button {
+  margin: 10px;
+}
+
+@keyframes highlightentry {
+  from { background: #C4C080; }
+  to { background: transparent; }
+}
+
+.highlight-entry {
+  -webkit-animation: highlightentry 5s;
+  -moz-animation: highlightentry 5s;
+  animation: highlightentry 5s;
+}
+
+.global-matrix-authorization-strategy-table .jenkins-checkbox {
+  vertical-align: middle;
+}
+
+.mas-table__cell {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mas-table__cell svg {
+  min-width: 16px;
+}
+
+.mas-table__cell a {
+  height: 16px;
+  color: var(--text-color)
+}
+
+.mas-table__cell a svg {
+  vertical-align: initial!important;
+}
+
+.mas-table__cell--not-found {
+  text-decoration: line-through;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.mas-table__cell-warning {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.mas-table__icon-warning {
+  color: var(--warning);
+  min-width: 24px!important;
+}
+
+.mas-table__icon-alert {
+  color: var(--danger);
+  min-width: 24px!important;
+}
+
+.mas-table__header {
+  vertical-align: bottom!important;
+  text-align: left!important;
+}
+
+.mas-table__header-th {
+  text-align: center!important;
+  background: var(--table-body-background);
+}
+
+.mas-table__header-th.first {
+  border-top-left-radius: var(--table-border-radius);
+}
+
+.mas-table__header-th.last {
+  border-top-right-radius: var(--table-border-radius);
+}
+
+.mas-table__permission {
+  background: var(--table-body-background);
+}

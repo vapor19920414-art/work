@@ -1,0 +1,38 @@
+/* 修复输入框、文本区域 */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+textarea,
+.setting-main .jenkins-input {
+    padding: 8px 10px !important;
+    margin: 4px 0 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    min-height: 36px !important; /* 确保统一高度 */
+    box-sizing: border-box !important;
+}
+
+/* 修复单选框和复选框的间距 */
+input[type="radio"],
+input[type="checkbox"] {
+    margin: 8px 5px 8px 2px !important;
+    transform: scale(1.2) !important; /* 略微放大 */
+}
+
+/* 修复标签文字，使其与表单元素对齐更佳 */
+label {
+    margin-bottom: 4px !important;
+    display: inline-block !important;
+    line-height: 1.6 !important;
+}
+
+/* 针对配置页面（系统设置、任务配置）的特定区域加强修复 */
+.jenkins-config-widgets .jenkins-section {
+    margin-bottom: 20px !important;
+}
+.jenkins-section__title {
+    margin-bottom: 10px !important;
+}
